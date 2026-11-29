@@ -62,9 +62,9 @@
         Email: <a href="mailto:support@gamefolio.ru">support@gamefolio.ru</a>
     </p>
     <p style="color: var(--text-secondary);">
-        Telegram: <a href="https://t.me/gamefolio" target="_blank">@gamefolio</a>
+        Telegram: <a href="https://t.me/gamefolio_web" target="https://t.me/gamefolio_web">@gamefolio_web</a>
     </p>
     <p style="color: var(--text-secondary);">
-        GitHub: <a href="https://github.com/gamefolio" target="_blank">github.com/gamefolio</a>
+        GitHub: <a href="https://github.com/jjordan13/gamefolio" target="https://github.com/jjordan13/gamefolio">github.com/gamefolio</a>
     </p>
 </section>

@@ -21,7 +21,7 @@
 
     <div class="form-group">
         <label for="password"><?= \App\Core\I18n::t('login_password') ?></label>
-        <input type="password" id="password" name="password" required minlength="6">
+        <input type="password" id="password" name="password" required minlength="8">
     </div>
 
     <div class="form-group">

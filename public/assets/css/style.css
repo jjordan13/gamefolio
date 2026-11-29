@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap');
 
 :root,
 [data-theme="dark"] {
@@ -68,6 +69,10 @@ h2 { font-size: 20px; }
 h3 { font-size: 16px; }
 h4 { font-size: 14px; }
 
+p {
+    font-family: "Tektur", sans-serif;
+}
+
 a {
     color: var(--accent);
     text-decoration: none;
@@ -106,6 +111,7 @@ nav {
 }
 
 nav a {
+    font-family: "Tektur", sans-serif;
     color: var(--text-secondary);
     font-size: 14px;
     transition: color 0.2s;
@@ -116,11 +122,13 @@ nav a:hover {
 }
 
 .auth-buttons {
+    font-family: "Tektur", sans-serif;
     display: flex;
     gap: 10px;
 }
 
 .btn {
+    font-family: "Tektur", sans-serif;
     display: inline-block;
     padding: 8px 16px;
     background: var(--btn-primary);
@@ -128,7 +136,6 @@ nav a:hover {
     border: none;
     cursor: pointer;
     font-size: 14px;
-    font-family: inherit;
     transition: background 0.2s;
     box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
     text-decoration: none;
@@ -247,7 +254,7 @@ footer {
     padding: 8px 16px;
     cursor: pointer;
     font-size: 13px;
-    font-family: inherit;
+    font-family: "Tektur", sans-serif;
     transition: all 0.2s;
 }
 
@@ -261,6 +268,7 @@ footer {
 }
 
 label {
+    font-family: "Tektur", sans-serif;
     display: block;
     margin-bottom: 6px;
     font-size: 13px;
@@ -542,6 +550,12 @@ textarea {
     gap: 12px;
     margin-bottom: 24px;
     flex-wrap: wrap;
+}
+
+.search-filters button,
+.search-filters select,
+.search-filters  input{
+    font-family: "Tektur", sans-serif;
 }
 
 .search-filters input,

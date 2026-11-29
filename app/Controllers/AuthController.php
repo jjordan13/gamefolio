@@ -54,8 +54,8 @@ class AuthController
             return;
         }
 
-        if (strlen($password) < 6) {
-            Session::flash('error', 'Пароль должен быть не менее 6 символов');
+        if (strlen($password) < 8) {
+            Session::flash('error', 'Пароль должен быть не менее 8 символов');
             Response::redirect('/register');
             return;
         }

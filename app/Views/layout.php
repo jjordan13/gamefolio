@@ -60,7 +60,7 @@ use App\Models\Repositories\UserRepository;
         <form method="POST" action="/preferences/lang" style="display: inline;">
             <input type="hidden" name="lang" value="<?= $lang === 'ru' ? 'en' : 'ru' ?>">
             <button type="submit">
-                <?= $lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU' ?>
+                <?= $lang === 'ru' ? 'EN' : 'RU' ?>
             </button>
         </form>
     </div>

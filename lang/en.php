@@ -125,7 +125,7 @@ return [
     'error_login_required' => 'Username must be between 3 and 50 characters',
     'error_login_format' => 'Username can only contain Latin letters, numbers and _',
     'error_nickname_length' => 'Nickname must be between 2 and 100 characters',
-    'error_password_length' => 'Password must be at least 6 characters',
+    'error_password_length' => 'Password must be at least 8 characters',
     'error_password_mismatch' => 'Passwords do not match',
     'error_login_exists' => 'User with this username already exists',
     'success_registered' => 'Registration successful! You can now log in.',
