@@ -112,9 +112,9 @@ class GameController
         );
 
         if (!empty($_FILES['media']['name'][0])) {
-            $paths = $this->uploadService->uploadMultipleFiles($_FILES['media'], 'games');
-            foreach ($paths as $i => $path) {
-                $this->gameRepo->addMedia($gameId, $path, 'image', $i, $i === 0);
+            $mediaItems = $this->uploadService->uploadMultipleFiles($_FILES['media'], 'games');
+            foreach ($mediaItems as $i => $item) {
+                $this->gameRepo->addMedia($gameId, $item['url'], $item['type'], $i, $i === 0);
             }
         }
 
@@ -186,10 +186,10 @@ class GameController
         }
 
         if (!empty($_FILES['media']['name'][0])) {
-            $paths = $this->uploadService->uploadMultipleFiles($_FILES['media'], 'games');
+            $mediaItems = $this->uploadService->uploadMultipleFiles($_FILES['media'], 'games');
             $order = $this->gameRepo->getNextMediaOrder($gameId);
-            foreach ($paths as $path) {
-                $this->gameRepo->addMedia($gameId, $path, 'image', $order++, false);
+            foreach ($mediaItems as $item) {
+                $this->gameRepo->addMedia($gameId, $item['url'], $item['type'], $order++, false);
             }
         }
 

@@ -6,8 +6,10 @@ namespace App\Services;
 class UploadService
 {
     private string $uploadDir;
-    private array $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    private int $maxSize = 5 * 1024 * 1024;
+    private array $allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    private array $allowedVideoTypes = ['video/mp4', 'video/webm', 'video/ogg'];
+    private int $maxImageSize = 5 * 1024 * 1024;   // 5 МБ для картинок
+    private int $maxVideoSize = 50 * 1024 * 1024;  // 50 МБ для видео
 
     public function __construct()
     {
@@ -17,13 +19,9 @@ class UploadService
         }
     }
 
-    public function uploadFile(array $file, string $subdir = ''): ?string
+    public function uploadFile(array $file, string $subdir = ''): ?array
     {
         if ($file['error'] !== UPLOAD_ERR_OK) {
-            return null;
-        }
-
-        if ($file['size'] > $this->maxSize) {
             return null;
         }
 
@@ -31,7 +29,16 @@ class UploadService
         $mimeType = \finfo_file($finfo, $file['tmp_name']);
         \finfo_close($finfo);
 
-        if (!in_array($mimeType, $this->allowedTypes)) {
+        // Определяем тип и лимит размера
+        $isVideo = in_array($mimeType, $this->allowedVideoTypes, true);
+        $isImage = in_array($mimeType, $this->allowedImageTypes, true);
+
+        if (!$isVideo && !$isImage) {
+            return null;
+        }
+
+        $maxSize = $isVideo ? $this->maxVideoSize : $this->maxImageSize;
+        if ($file['size'] > $maxSize) {
             return null;
         }
 
@@ -41,11 +48,14 @@ class UploadService
         }
 
         $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-        $filename = uniqid('img_', true) . '.' . $extension;
+        $filename = uniqid('media_', true) . '.' . $extension;
         $targetPath = $targetDir . '/' . $filename;
 
         if (move_uploaded_file($file['tmp_name'], $targetPath)) {
-            return '/uploads/' . $subdir . '/' . $filename;
+            return [
+                'url' => '/uploads/' . $subdir . '/' . $filename,
+                'type' => $isVideo ? 'video' : 'image',
+            ];
         }
 
         return null;
@@ -62,9 +72,9 @@ class UploadService
                 'error' => $files['error'][$index],
                 'size' => $files['size'][$index],
             ];
-            $path = $this->uploadFile($file, $subdir);
-            if ($path) {
-                $uploadedPaths[] = $path;
+            $result = $this->uploadFile($file, $subdir);
+            if ($result !== null) {
+                $uploadedPaths[] = $result;
             }
         }
         return $uploadedPaths;

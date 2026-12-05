@@ -44,7 +44,7 @@
 
     <div class="form-group">
         <label><?= \App\Core\I18n::t('game_create_media') ?></label>
-        <input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+        <input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/ogg" multiple>
         <p style="font-size: 12px; color: var(--text-secondary);"><?= \App\Core\I18n::t('game_create_media_hint') ?></p>
     </div>
 

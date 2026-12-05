@@ -23,7 +23,14 @@
             <?php else: ?>
                 <?php foreach ($game['media'] as $media): ?>
                     <div class="media-carousel-item">
-                        <img src="<?= htmlspecialchars($media['url']) ?>" alt="<?= htmlspecialchars($game['title']) ?>">
+                        <?php if ($media['type'] === 'video'): ?>
+                            <video controls preload="metadata" style="max-width: 100%; max-height: 100%;">
+                                <source src="<?= htmlspecialchars($media['url']) ?>" type="video/mp4">
+                                Ваш браузер не поддерживает видео.
+                            </video>
+                        <?php else: ?>
+                            <img src="<?= htmlspecialchars($media['url']) ?>" alt="<?= htmlspecialchars($game['title']) ?>">
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             <?php endif; ?>

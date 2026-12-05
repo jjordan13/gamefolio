@@ -57,7 +57,14 @@
         <?php else: ?>
             <?php foreach ($game['media'] as $media): ?>
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px; background: var(--bg-secondary); border-radius: 2px;">
-                    <img src="<?= htmlspecialchars($media['url']) ?>" alt="" style="width: 160px; height: 90px; object-fit: cover;">
+                    <?php if ($media['type'] === 'video'): ?>
+                        <video src="<?= htmlspecialchars($media['url']) ?>"
+                               style="width: 160px; height: 90px; object-fit: cover;"
+                               muted></video>
+                    <?php else: ?>
+                        <img src="<?= htmlspecialchars($media['url']) ?>" alt=""
+                             style="width: 160px; height: 90px; object-fit: cover;">
+                    <?php endif; ?>
                     <label>
                         <input type="checkbox" name="delete_media[]" value="<?= $media['id'] ?>">
                         <?= \App\Core\I18n::t('game_edit_delete_media') ?>
@@ -65,6 +72,9 @@
                     <?php if ($media['is_cover']): ?>
                         <span style="color: var(--accent); font-size: 12px;"><?= \App\Core\I18n::t('game_edit_cover') ?></span>
                     <?php endif; ?>
+                    <span style="color: var(--text-secondary); font-size: 11px; margin-left: auto;">
+                        <?= $media['type'] === 'video' ? '🎬 Видео' : '🖼 Фото' ?>
+                    </span>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>
@@ -72,7 +82,7 @@
 
     <div class="form-group">
         <label><?= \App\Core\I18n::t('game_edit_add_media') ?></label>
-        <input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+        <input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/ogg" multiple>
     </div>
 
     <button type="submit" class="btn"><?= \App\Core\I18n::t('game_edit_save') ?></button>
